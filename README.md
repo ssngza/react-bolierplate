@@ -1,103 +1,76 @@
 # React Version Boilerplate
 
-**React 16, 17, 18, 19 버전별 맞춤형 개발 환경을 제공하는 보일러플레이트**
+**React 16, 17, 18, 19를 각각 바로 시작할 수 있는 Webpack 기반 개발 환경입니다.**
 
-[![build status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/your-username/react-boilerplate-ssngza)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/your-username/react-boilerplate-ssngza/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![webpack](https://img.shields.io/badge/webpack-5-8DD6F9.svg)](https://webpack.js.org/)
+[![babel](https://img.shields.io/badge/Babel-7-F9DC3E.svg)](https://babeljs.io/)
 
-## 🌟 개요 (Overview)
+## 개요
 
-이 프로젝트는 특정 React 버전에 맞는 개발 환경을 신속하게 구축할 수 있도록 돕는 보일러플레이트입니다. 각 브랜치는 **React 16, 17, 18, 19** 버전에 최적화된 설정(Webpack, Babel, Test 등)을 포함하고 있어, 버전별 호환성 테스트, 마이그레이션 준비, 또는 특정 버전 기반의 프로젝트 시작에 유용합니다.
+이 저장소는 React 주요 버전별 호환성 검증, 마이그레이션 준비, 또는 특정 버전 기반의 새 프로젝트 시작에 사용할 수 있는 보일러플레이트입니다. 각 버전은 독립 브랜치로 제공되며, 모든 브랜치에 **Webpack 5, Babel 7, ESLint, Prettier, Jest, React Testing Library** 설정과 실행 가능한 예제 화면이 포함됩니다.
 
-## 🌱 브랜치 가이드 (Branch Guide)
+## 브랜치 가이드
 
-각 브랜치는 해당 React 버전에 맞는 설정과 라이브러리를 가집니다.
+| 브랜치 | React 버전 | 렌더링 방식 | 예제에서 확인할 수 있는 특징 |
+| --- | --- | --- | --- |
+| `react/16` | 16.14.0 | `ReactDOM.render` | 클래스 컴포넌트와 Legacy Context API |
+| `react/17` | 17.0.2 | `ReactDOM.render` | 새 JSX Transform과 함수형 컴포넌트 |
+| `react/18` | 18.3.1 | `createRoot` | 새 Root API, 자동 배치, `useId` |
+| `react/19` | 19.x | `createRoot` | Actions와 `useActionState` |
 
--   **`react/16`**: React 16 (Legacy Context API, Class Components 중심)
--   **`react/17`**: React 17 (새로운 JSX Transform)
--   **`react/18`**: React 18 (Concurrent Mode, Automatic Batching, 새로운 Root API)
--   **`react/19`**: React 19 (Actions, Compiler 등 최신 기능 실험)
+> 각 브랜치는 해당 React 버전에 맞는 의존성 및 Babel JSX 런타임을 고정하여, 서로 다른 버전의 설정이 섞이지 않도록 구성했습니다.
 
-### 특정 버전으로 프로젝트 시작하기
+## 빠른 시작
+
+원하는 버전 브랜치만 복제합니다.
 
 ```bash
-# 예시: React 18 브랜치로 프로젝트 시작하기
-git clone --branch react/18 --single-branch https://github.com/ssngza/react-boilerplate-ssngza.git your-new-project
+git clone --branch react/18 --single-branch https://github.com/ssngza/react-bolierplate.git my-react-app
+cd my-react-app
+npm install
+npm start
 ```
 
-## ✨ 공통 기능 (Core Features)
+개발 서버는 기본적으로 `http://localhost:3000`에서 실행됩니다. Node.js 18.18 이상을 권장합니다.
 
-모든 브랜치는 다음의 핵심적인 개발 환경을 공유합니다.
+## 사용 가능한 명령어
 
--   **Webpack 5** & **Babel 7** (버전별 최적화 설정)
--   **ESLint** & **Prettier** (코드 스타일 및 품질 관리)
--   **Jest** & **React Testing Library** (테스팅 환경)
+| 명령어 | 설명 |
+| --- | --- |
+| `npm start` | Webpack 개발 서버를 3000번 포트에서 실행합니다. |
+| `npm run build` | `dist/`에 최적화된 프로덕션 번들을 생성합니다. |
+| `npm test` | Jest 테스트를 한 번 실행합니다. |
+| `npm run test:watch` | Jest를 감시 모드로 실행합니다. |
+| `npm run lint` | `src/` 내 JavaScript와 JSX를 ESLint로 검사합니다. |
+| `npm run format` | Prettier로 소스와 설정 파일을 정리합니다. |
 
-## 🚀 시작하기 (Getting Started)
+## 공통 구조
 
-1.  **저장소 복제 (Clone)**
-
-    원하는 React 버전의 브랜치를 선택하여 저장소를 복제합니다.
-
-    ```bash
-    git clone --branch <branch_name> --single-branch https://github.com/ssngza/react-boilerplate-ssngza.git your-new-project
-    # 예: git clone --branch react/18 --single-branch ...
-    ```
-
-2.  **프로젝트 폴더로 이동**
-
-    ```bash
-    cd your-new-project
-    ```
-
-3.  **의존성 설치 (Install Dependencies)**
-
-    ```bash
-    npm install
-    # 또는
-    yarn install
-    ```
-
-4.  **개발 서버 실행 (Run Development Server)**
-
-    ```bash
-    npm start
-    # 또는
-    yarn start
-    ```
-
-    이제 브라우저에서 `http://localhost:3000`으로 접속하여 확인할 수 있습니다.
-
-## 📜 사용 가능한 스크립트 (Available Scripts)
-
--   `npm start`: 개발 모드로 앱을 실행합니다.
--   `npm run build`: 프로덕션용으로 앱을 빌드합니다.
--   `npm test`: 테스트를 실행합니다.
--   `npm run lint`: ESLint로 코드 문제를 검사합니다.
-
-## 📁 폴더 구조 (Folder Structure)
-
-```
-/
-├── public
-│   ├── index.html
-│   └── ...
-├── src
-│   ├── components
+```text
+.
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   └── VersionFeature.js
 │   ├── App.js
-│   └── index.js
-├── .eslintrc.js
-├── .prettierrc
+│   ├── App.test.js
+│   ├── index.js
+│   ├── setupTests.js
+│   └── styles.css
+├── .eslintrc.cjs
+├── .prettierrc.json
 ├── babel.config.js
+├── jest.config.js
 ├── package.json
 └── webpack.config.js
 ```
-*Note: `index.js`의 `ReactDOM.render` 방식 등은 React 버전에 따라 차이가 있을 수 있습니다.*
 
-## 🤝 기여하기 (Contributing)
+## 버전 선택 기준
 
-각 버전별 설정 개선이나 기능 추가에 대한 기여는 언제나 환영입니다! 이슈를 등록하거나 Pull Request를 보내주세요.
+새 서비스라면 `react/19` 또는 조직의 운영 환경과 동일한 버전을 선택하는 것이 좋습니다. 기존 애플리케이션 유지보수나 단계적 마이그레이션을 위해서는 현재 사용 중인 React 버전에 해당하는 브랜치에서 시작한 뒤, 테스트를 유지한 채 다음 버전 브랜치의 설정 차이를 비교하세요.
 
-## 📄 라이선스 (License)
+## 기여 및 라이선스
 
-이 프로젝트는 MIT 라이선스를 따릅니다.
+오류 수정과 버전별 설정 개선을 환영합니다. 이 프로젝트는 [MIT License](LICENSE)를 따릅니다.
